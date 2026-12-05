@@ -1,0 +1,306 @@
+{
+  "suite_version": "1.0",
+  "scope": "Synthetic JSON Schema and S1 cross-field manifest contract cases. No artifact bytes are present.",
+  "positive_fixtures": [
+    {
+      "id": "full-production",
+      "description": "All mode-default roles and all six explicitly requested appearances; final owner decision remains pending.",
+      "source": "skills/ios-icon-studio/references/manifest-complete.example.json"
+    },
+    {
+      "id": "concept-only",
+      "description": "Two requested concept slots complete with image files; visual self-review is not owner acceptance.",
+      "source": "skills/ios-icon-studio/references/manifest-complete.example.json",
+      "transform": "concept-two-candidates"
+    },
+    {
+      "id": "render-only",
+      "description": "Authorized render-only request preserves an unbundled source identity and completes as scoped-delivery-complete, not import-ready.",
+      "source": "skills/ios-icon-studio/references/manifest-complete.example.json",
+      "transform": "render-only-custom-appearance"
+    },
+    {
+      "id": "conventional-png-only",
+      "description": "An explicitly authorized conventional PNG-only production scope is import-ready for that listed artifact.",
+      "source": "skills/ios-icon-studio/references/manifest-complete.example.json",
+      "transform": "conventional-png-only"
+    },
+    {
+      "id": "native-project-only",
+      "description": "An explicitly authorized editable native project-only scope is import-ready for that listed artifact.",
+      "source": "skills/ios-icon-studio/references/manifest-complete.example.json",
+      "transform": "native-project-only"
+    },
+    {
+      "id": "authorized-preview-only",
+      "description": "A completed non-importable marketing preview remains scoped-delivery-complete.",
+      "source": "skills/ios-icon-studio/references/manifest-complete.example.json",
+      "transform": "authorized-preview-only"
+    },
+    {
+      "id": "repair-scoped",
+      "description": "Explicitly authorized repair role subset with source selection separate from final acceptance.",
+      "source": "skills/ios-icon-studio/references/manifest-complete.example.json",
+      "transform": "repair-authorized-subset"
+    },
+    {
+      "id": "no-backend-partial",
+      "description": "Preserves all six explicit appearance requests and records each unavailable result.",
+      "source": "skills/ios-icon-studio/references/manifest-partial.example.json"
+    },
+    {
+      "id": "one-appearance-missing",
+      "description": "Five actual previews plus one failed requested appearance remain partial.",
+      "source": "skills/ios-icon-studio/references/manifest-complete.example.json",
+      "transform": "one-of-six-failed"
+    },
+    {
+      "id": "mixed-candidates",
+      "description": "Two requested slots; one complete candidate and one unattempted candidate with a reason.",
+      "source": "skills/ios-icon-studio/references/manifest-complete.example.json",
+      "transform": "mixed-two-candidate"
+    },
+    {
+      "id": "source-art-only-authorized",
+      "description": "A user-authorized source-only production subset is complete for its explicitly narrowed scope.",
+      "source": "skills/ios-icon-studio/references/manifest-complete.example.json",
+      "transform": "authorized-source-only"
+    },
+    {
+      "id": "native-candidate-needs-review",
+      "description": "Rendered previews with an unperformed agent visual self-review retain the needs-review state.",
+      "source": "skills/ios-icon-studio/references/manifest-complete.example.json",
+      "transform": "native-visual-review-pending"
+    },
+    {
+      "id": "all-supported-unresolved",
+      "description": "Keeps symbolic all-supported intent unresolved when the renderer is unavailable.",
+      "source": "skills/ios-icon-studio/references/manifest-partial.example.json",
+      "transform": "all-supported-unresolved"
+    }
+  ],
+  "negative_mutations": [
+    {
+      "id": "candidate-count-mismatch",
+      "fixture": "mixed-candidates",
+      "mutation": "candidate_count_minus_one",
+      "layer": "cross-field"
+    },
+    {
+      "id": "false-ready-inside-partial",
+      "fixture": "mixed-candidates",
+      "mutation": "mark_unattempted_candidate_ready",
+      "layer": "cross-field"
+    },
+    {
+      "id": "render-only-not-import-ready",
+      "fixture": "render-only",
+      "mutation": "render_only_marked_import_ready",
+      "layer": "cross-field"
+    },
+    {
+      "id": "required-gate-missing",
+      "fixture": "no-backend-partial",
+      "mutation": "remove_required_appearance_gate",
+      "layer": "cross-field"
+    },
+    {
+      "id": "contradictory-required-gate",
+      "fixture": "one-appearance-missing",
+      "mutation": "duplicate_appearance_gate_with_pass",
+      "layer": "cross-field"
+    },
+    {
+      "id": "duplicate-check-id",
+      "fixture": "one-appearance-missing",
+      "mutation": "duplicate_check_id",
+      "layer": "cross-field"
+    },
+    {
+      "id": "owner-invalid-date",
+      "fixture": "no-backend-partial",
+      "mutation": "owner_acceptance_invalid_date",
+      "layer": "schema-and-cross-field"
+    },
+    {
+      "id": "owner-invalid-reference",
+      "fixture": "no-backend-partial",
+      "mutation": "owner_acceptance_missing_reference",
+      "layer": "schema-and-cross-field"
+    },
+    {
+      "id": "owner-hash-mismatch",
+      "fixture": "no-backend-partial",
+      "mutation": "owner_acceptance_wrong_hash",
+      "layer": "cross-field"
+    },
+    {
+      "id": "source-selection-conflated",
+      "fixture": "repair-scoped",
+      "mutation": "acceptance_without_accepted_output",
+      "layer": "cross-field"
+    },
+    {
+      "id": "source-selection-hash-mismatch",
+      "fixture": "repair-scoped",
+      "mutation": "source_selection_wrong_hash",
+      "layer": "cross-field"
+    },
+    {
+      "id": "dangling-global-evidence",
+      "fixture": "mixed-candidates",
+      "mutation": "dangling_package_evidence",
+      "layer": "cross-field"
+    },
+    {
+      "id": "duplicate-global-candidate-check-id",
+      "fixture": "mixed-candidates",
+      "mutation": "duplicate_global_check_id",
+      "layer": "cross-field"
+    },
+    {
+      "id": "drive-prefixed-path",
+      "fixture": "full-production",
+      "mutation": "drive_path",
+      "layer": "schema-and-cross-field"
+    },
+    {
+      "id": "manifest-self-entry",
+      "fixture": "full-production",
+      "mutation": "manifest_self_entry",
+      "layer": "cross-field"
+    },
+    {
+      "id": "manifest-descendant-path",
+      "fixture": "full-production",
+      "mutation": "manifest_descendant_path",
+      "layer": "schema-and-cross-field"
+    },
+    {
+      "id": "file-directory-prefix-conflict",
+      "fixture": "full-production",
+      "mutation": "prefix_conflict",
+      "layer": "cross-field"
+    },
+    {
+      "id": "case-fold-path-collision",
+      "fixture": "full-production",
+      "mutation": "case_collision",
+      "layer": "cross-field"
+    },
+    {
+      "id": "orphan-role-file",
+      "fixture": "full-production",
+      "mutation": "orphan_candidate_file",
+      "layer": "cross-field"
+    },
+    {
+      "id": "missing-output-provenance",
+      "fixture": "full-production",
+      "mutation": "remove_provenance",
+      "layer": "schema-and-cross-field"
+    },
+    {
+      "id": "missing-png-profile-interpretation",
+      "fixture": "full-production",
+      "mutation": "remove_png_profile_interpretation",
+      "layer": "schema-and-cross-field"
+    },
+    {
+      "id": "false-conventional-alpha",
+      "fixture": "full-production",
+      "mutation": "png_alpha_true",
+      "layer": "cross-field"
+    },
+    {
+      "id": "missing-artifact-derivation",
+      "fixture": "full-production",
+      "mutation": "remove_derivation",
+      "layer": "schema-and-cross-field"
+    },
+    {
+      "id": "candidate-role-mismatch",
+      "fixture": "full-production",
+      "mutation": "remove_artifact_file_link",
+      "layer": "cross-field"
+    },
+    {
+      "id": "complete-source-original-identity-missing",
+      "fixture": "full-production",
+      "mutation": "source_original_identity_missing",
+      "layer": "cross-field"
+    },
+    {
+      "id": "complete-source-original-points-to-other-role",
+      "fixture": "full-production",
+      "mutation": "source_original_identity_wrong_role",
+      "layer": "cross-field"
+    },
+    {
+      "id": "unavailable-renderer-cannot-pass-appearance",
+      "fixture": "no-backend-partial",
+      "mutation": "appearance_passed_without_renderer",
+      "layer": "cross-field"
+    },
+    {
+      "id": "unavailable-assembly-cannot-pass-layer-gate",
+      "fixture": "full-production",
+      "mutation": "layer_passed_without_assembly",
+      "layer": "cross-field"
+    },
+    {
+      "id": "unavailable-compiler-cannot-pass-compile-gate",
+      "fixture": "full-production",
+      "mutation": "compile_passed_without_compiler",
+      "layer": "cross-field"
+    },
+    {
+      "id": "unavailable-export-cannot-pass-png-gate",
+      "fixture": "full-production",
+      "mutation": "png_passed_without_export",
+      "layer": "cross-field"
+    },
+    {
+      "id": "supported-renderer-is-not-a-render-result",
+      "fixture": "full-production",
+      "mutation": "mark_appearance_failed_but_keep_file",
+      "layer": "cross-field"
+    },
+    {
+      "id": "candidate-evidence-owner-mismatch",
+      "fixture": "mixed-candidates",
+      "mutation": "wrong_candidate_evidence_owner",
+      "layer": "cross-field"
+    },
+    {
+      "id": "all-supported-empty-cannot-claim-resolved",
+      "fixture": "all-supported-unresolved",
+      "mutation": "claim_empty_all_supported_resolved",
+      "layer": "schema-and-cross-field"
+    },
+    {
+      "id": "recorded-not-run-check-prevents-completion",
+      "fixture": "full-production",
+      "mutation": "add_nonrequired_not_run_check",
+      "layer": "cross-field"
+    }
+  ],
+  "positive_mutations": [
+    {
+      "id": "owner-accepted-exact-output",
+      "description": "Accepting one exact output path does not accept the candidate's other files or the package.",
+      "fixture": "full-production",
+      "mutation": "accept_exact_output_hash"
+    },
+    {
+      "id": "partial-package-can-record-one-exactly-accepted-source",
+      "fixture": "no-backend-partial",
+      "mutation": "accept_exact_output_hash"
+    },
+    {
+      "id": "owner-rejection-independent-from-engineering",
+      "fixture": "full-production",
+      "mutation": "reject_output_without_acceptance"
+    }
+  ]
+}

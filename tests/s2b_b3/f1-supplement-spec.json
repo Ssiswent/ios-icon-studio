@@ -1,0 +1,92 @@
+{
+  "schema": "ios-icon-studio-s2-b3-f1-supplement-1.0",
+  "seed": "sha256(ios-icon-studio-s2-b3-f1-fixed-public-v1)",
+  "randomized_cases": false,
+  "held_out_access": false,
+  "preserve_original_matrix": {
+    "base_cases": 96,
+    "f13_twin_pairs": 4,
+    "thresholds_mutable": false
+  },
+  "interop_cli_cases": {
+    "count": 16,
+    "operations": ["image.layer-extract.v1", "image.region-repair.v1"],
+    "depths": [8, 16],
+    "numeric_spaces": ["encoded", "linear-srgb"],
+    "b2_states": [
+      "unknown-zero-placeholder",
+      "authoritative-exact-zero",
+      "outside-scope",
+      "alpha-applicable-color-not-applicable"
+    ],
+    "expected": "real B2 report and output records are hash-pinned into the B3 target; state-specific semantics are checked from native CLI outputs"
+  },
+  "authority_provenance_cases": [
+    "b2-wrong-operation-or-schema",
+    "b2-wrong-object-source-space-depth-or-canvas",
+    "b2-report-hash-output-hash-byte-count-or-path-mismatch",
+    "b2-layer-set-entry-not-exact-output-layer",
+    "authored-manifest-unpinned-or-channel-declaration-mismatch",
+    "unknown-alpha-zero-placeholder-is-unresolved-and-preserved",
+    "unknown-alpha-interval-is-ignored",
+    "all-provenance-and-applicability-codes-are-interpreted",
+    "uncertainty-254-unknown-and-255-finite-saturation",
+    "unknown-na-hidden-and-unauthorized-inferred-donors-rejected",
+    "native-changed-mask-exactly-matches-output-diff",
+    "provenance-only-mask-and-count-are-separate-and-authorized",
+    "no-op-repair-rejected-without-authorized-map-only-change",
+    "unknown-denominators-exclude-out-of-scope-and-count-na-separately",
+    "alpha-edit-reports-invalidated-support-topology-and-union-constraints"
+  ],
+  "geometry_visibility_cases": [
+    "underlap-disconnected-thick-and-thin-components-reject",
+    "underlap-tapered-mask-rejects",
+    "underlap-diagonal-mask-rejects",
+    "underlap-scale-ratio-0.5",
+    "underlap-scale-ratio-1",
+    "underlap-scale-ratio-2",
+    "unknown-zero-does-not-imply-hidden",
+    "authoritative-transparent-with-supplied-geometry",
+    "total-upper-transmission-zero-partial-and-one",
+    "visible-extension-requires-explicit-policy-and-source-check",
+    "translucent-inversion-rejects",
+    "scenario-two-upper-occluders-one-unchanged-opaque"
+  ],
+  "source_error_cases": [
+    "newly-visible-rgb-is-compared-to-registered-source",
+    "arbitrary-hidden-rgb-is-not-compared",
+    "newly-visible-source-missing-or-unverifiable-rejects",
+    "default-deny-error-increase",
+    "user-confirmed-scoped-per-channel-native-code-budget",
+    "error-increase-outside-mask-rejects",
+    "error-increase-in-protected-region-rejects",
+    "error-increase-at-zero-transmission-rejects",
+    "error-increase-over-budget-rejects"
+  ],
+  "solver_resource_cases": [
+    "exact-constant-fields-depth-space-cross-product",
+    "exact-affine-fields-depth-space-cross-product",
+    "harmonic-independent-oracle-maximum-principle-and-quantization",
+    "harmonic-pre-and-post-storage-residual",
+    "combined-polygon-harmonic-work-budget-fails-atomically",
+    "encoded-reference-preflight-precedes-image-decoding",
+    "cooperative-deadline-fails-atomically"
+  ],
+  "evaluator_mutations": [
+    "wrong-layer",
+    "wrong-maps",
+    "wrong-provenance",
+    "wrong-authorization",
+    "wrong-counts",
+    "wrong-width",
+    "wrong-exposure",
+    "missing-output"
+  ],
+  "acceptance": {
+    "fixed_positive_cases_pass_exact_expected_checks": true,
+    "negative_controls_typed_fail_no_output": true,
+    "original_96_plus_4_preserved": true,
+    "review_only_partial_delivery": true,
+    "no_held_out_or_random_evaluation": true
+  }
+}

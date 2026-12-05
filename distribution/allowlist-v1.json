@@ -1,0 +1,236 @@
+{
+  "format": "ios-icon-studio-canonical-allowlist-v1",
+  "source_commit": "3d51ee587e1aa6e0907b1fcd5d146f50d100ff01",
+  "source_tree": "687004a6150215125b6db7be67deb337d0d4b4fc",
+  "file_count": 38,
+  "files": [
+    {
+      "path": "skills/ios-icon-studio/SKILL.md",
+      "git_blob": "cd98b4a33f65fb0b22a8c73917ea4793d9bdcd6a",
+      "size": 7505,
+      "sha256": "5c90f3d67f84b43db1557e8704b1fec08bf0b89956787b6c35e16411d58a973a"
+    },
+    {
+      "path": "skills/ios-icon-studio/agents/openai.yaml",
+      "git_blob": "598c1a3c9763cda424ed22001e9172b5ef47ee12",
+      "size": 187,
+      "sha256": "c42d448c2515bf3d6cecbfc7b5d6d1a676bd06d9a4832e55cb2b4a2ef992932f"
+    },
+    {
+      "path": "skills/ios-icon-studio/references/candidate-runtime-evidence-v1.md",
+      "git_blob": "7bf6def8257233f9c4e98d5ee00d68252912ee7b",
+      "size": 9751,
+      "sha256": "edc1e475a6fc7ba1ce4c25e96d8e54507e879f19ef331c9b5b84f25e9be9456a"
+    },
+    {
+      "path": "skills/ios-icon-studio/references/contracts-v1.md",
+      "git_blob": "243b4c277f95f3db9cde817a3a41d4715ef8836e",
+      "size": 10764,
+      "sha256": "55e12d730884f7cda8f79037eb754025459d146d2560059b14ca9867461ca1a1"
+    },
+    {
+      "path": "skills/ios-icon-studio/references/delivery-contract-v1.md",
+      "git_blob": "482d81ec020d4ad88f904ea7315fe659a91115f8",
+      "size": 14102,
+      "sha256": "5329bf696e4b38250a82455f198f375215b197ce348a955a7e2b05a49c4d9dda"
+    },
+    {
+      "path": "skills/ios-icon-studio/references/design-and-generation.md",
+      "git_blob": "b754d644196f4cee0d0579c70c4b32ccf44355fc",
+      "size": 8746,
+      "sha256": "017f6e33e081b6d16c4c158d058540b56847e2e7a842cbadd17b267268645a4c"
+    },
+    {
+      "path": "skills/ios-icon-studio/references/layer-audit-report-v1.schema.json",
+      "git_blob": "eeec9bff870f72dda0c25b1cd80cc4c8f215f9ff",
+      "size": 15818,
+      "sha256": "f42dd5e106c68b471d28b61127f7bb581d5fc2ad088a3e3aa9909b1482abdc3e"
+    },
+    {
+      "path": "skills/ios-icon-studio/references/layer-audit-v1.md",
+      "git_blob": "98c7bd7b94bc72c08d21364c5f43bd605cd9a842",
+      "size": 9040,
+      "sha256": "d10b3602b2eac3096df8588b0a59cfb0ba51febdbc01679db8a6b760e936c02a"
+    },
+    {
+      "path": "skills/ios-icon-studio/references/layer-extraction-report-v1.schema.json",
+      "git_blob": "65184fc6122db1d935f6ff1135baf2d37c781ac7",
+      "size": 6718,
+      "sha256": "888069ea155735796e6d537572114d5c44245b01f436464718c54b12cc50a752"
+    },
+    {
+      "path": "skills/ios-icon-studio/references/layer-extraction-spec-v1.schema.json",
+      "git_blob": "d877a42bc2ba2f2d54d0b73998ceb6183df963d7",
+      "size": 4076,
+      "sha256": "55811f8480436410d32ad66d76e5c7e96ce73dbe19e6c6dac49c3d14f5249dbc"
+    },
+    {
+      "path": "skills/ios-icon-studio/references/layer-extraction-v1.md",
+      "git_blob": "c0eade13db27eb84957bdd767c74ba4723648dcb",
+      "size": 16241,
+      "sha256": "e132e642481df41804dfdd25234949836057c0843b1708c71f567cf186ad8a9c"
+    },
+    {
+      "path": "skills/ios-icon-studio/references/layer-set-v1.schema.json",
+      "git_blob": "3da3e2403f33a1de7a75cc5ee6a1b1c00a2543df",
+      "size": 1858,
+      "sha256": "2056a925e66105bef194e54708be6315b3088663acaac6061e4b1a96d65c1f8c"
+    },
+    {
+      "path": "skills/ios-icon-studio/references/manifest-complete.example.json",
+      "git_blob": "5a65cdb4f02e444c31c43c09244ea98212cb55ea",
+      "size": 20189,
+      "sha256": "05d7c73452a5316395d3323ad86c61a5e8394a1ebbdb79cb941e7398d9fc5750"
+    },
+    {
+      "path": "skills/ios-icon-studio/references/manifest-partial.example.json",
+      "git_blob": "ee18a198b567aeb76184fd3b08a6954373924e56",
+      "size": 12428,
+      "sha256": "ae0e6d63204c38ed83a1ae8084a1fdaa128d560ca434609e67a1aefe84c55b5a"
+    },
+    {
+      "path": "skills/ios-icon-studio/references/manifest-v1.schema.json",
+      "git_blob": "2226920c7ee8af725646a6e55662a9e15086f1dc",
+      "size": 40212,
+      "sha256": "cc84aedbcc2dcc724b57188ce9089f7be7ddf4735ef43d93e9614a60465245b0"
+    },
+    {
+      "path": "skills/ios-icon-studio/references/native-reconstruction.md",
+      "git_blob": "8af241e074febf644c78f191a3c873f2785c1235",
+      "size": 9262,
+      "sha256": "3f9a8d77e6b983a8b0cde40d8de71e4fea2ffb002a951ecbf17520974fc11600"
+    },
+    {
+      "path": "skills/ios-icon-studio/references/object-map-v1.schema.json",
+      "git_blob": "c323bddcf80de85908e5fe7c66f3118c9488fec0",
+      "size": 4457,
+      "sha256": "7d07c9ca7f3beee93629377535c90de7b3e6995304b120214da0e113ac8c75b4"
+    },
+    {
+      "path": "skills/ios-icon-studio/references/reference-composite-report-v1.schema.json",
+      "git_blob": "01cd48832ee9e8693a0ae9988cb24d295ba568b9",
+      "size": 7974,
+      "sha256": "397774b7a81dffe6fc89f977951ece4716269515c46fb27e1f01a2fe0bfc2c83"
+    },
+    {
+      "path": "skills/ios-icon-studio/references/region-repair-authority-v1.schema.json",
+      "git_blob": "07047ad248d3de2e1ea2b8d7ca8026928fdcd44b",
+      "size": 2403,
+      "sha256": "39e2a949629ca60e48589b1184068077bec785d15c9894628789d839471805e5"
+    },
+    {
+      "path": "skills/ios-icon-studio/references/region-repair-report-v1.schema.json",
+      "git_blob": "4da99417db77fedb3c62be8044b52bcf4d57d9e9",
+      "size": 17365,
+      "sha256": "dce6d3b003918859f571f9eb4ae806bbe97af1bd70fb37f1986c7355a3c38784"
+    },
+    {
+      "path": "skills/ios-icon-studio/references/region-repair-spec-v1.schema.json",
+      "git_blob": "8b9d0adaec8c2fe9870b5e80a2f307cfaf23b117",
+      "size": 9230,
+      "sha256": "4cc0844ad089519956d4eb296fa841962f5b47da5553c625c84235349a23441b"
+    },
+    {
+      "path": "skills/ios-icon-studio/references/region-repair-v1.md",
+      "git_blob": "67f667d725a8579036d3ea4cba51ccf8c5afdb05",
+      "size": 12870,
+      "sha256": "8868eab0094231c82b4b1e1646e3795b192cdfaf8c641ce2a374f8e6e3c9bae4"
+    },
+    {
+      "path": "skills/ios-icon-studio/references/runtime-operations-v1.md",
+      "git_blob": "818112f5dc370394dc59f0ad977f0f38d9d32cd3",
+      "size": 20626,
+      "sha256": "83b09efaaf5d793304c3051939c0e3ccabb8049daebb66cbcc84310a4a5267e7"
+    },
+    {
+      "path": "skills/ios-icon-studio/references/validation-and-repair.md",
+      "git_blob": "b0e1da38f1c83850ea0fd63b813eba996c158325",
+      "size": 8005,
+      "sha256": "9c4bfbc860d8f81fb65719d986010956bd32380e5f2cfa914c242782a90cf6e1"
+    },
+    {
+      "path": "skills/ios-icon-studio/scripts/icon_studio/__init__.py",
+      "git_blob": "49ad39044f0be32ed62da1379c43d019cae2b9f0",
+      "size": 46,
+      "sha256": "ea6f649016628246097fe3189de622beb4ee8ea3c9542eb8a5633c5654d43b61"
+    },
+    {
+      "path": "skills/ios-icon-studio/scripts/icon_studio/capabilities.py",
+      "git_blob": "9cc5b85e6e08341bde3d2734bfc86abe599a14a8",
+      "size": 14780,
+      "sha256": "62674e22b337a1711c6f3c0dc8ef92c02db8df120e697dabaff7e7a2feec6866"
+    },
+    {
+      "path": "skills/ios-icon-studio/scripts/icon_studio/delivery.py",
+      "git_blob": "63b38d8374ff95dfcd34d756c9616f4fd0793e62",
+      "size": 115658,
+      "sha256": "fe6a93616fdb81c38452b2a6e1ba3c36fec2c7a58eabf70d2f9467137fa58014"
+    },
+    {
+      "path": "skills/ios-icon-studio/scripts/icon_studio/evidence_v11.py",
+      "git_blob": "408a0da964c70f5431e7116f907b6202780af1c0",
+      "size": 27759,
+      "sha256": "1d793f366ea923f4df9eedb0c6ecd1901d4e2f72dc196771cafc266f729ba1a4"
+    },
+    {
+      "path": "skills/ios-icon-studio/scripts/icon_studio/extract.py",
+      "git_blob": "f99c18f99a50d877a535071b534328848d792e01",
+      "size": 91359,
+      "sha256": "ffba59ec4e6c37fe978e14184454d066a79e53fee7ac9b344526192e0356e543"
+    },
+    {
+      "path": "skills/ios-icon-studio/scripts/icon_studio/image_ops.py",
+      "git_blob": "f812ff9c6029dcc1b627a25332758f2a7d084e00",
+      "size": 27081,
+      "sha256": "0cfc5ea6ffffe79eac4300b7ad9b35ba8a583e74d6b425a761bbac5c1b4243fa"
+    },
+    {
+      "path": "skills/ios-icon-studio/scripts/icon_studio/layer_ops.py",
+      "git_blob": "f8e965ccb2ffd296cdd536180100d6823f89a399",
+      "size": 83067,
+      "sha256": "18d60f8ea32732be8deeb83d15257555f68c67736464ff075b6b914e5ce7a015"
+    },
+    {
+      "path": "skills/ios-icon-studio/scripts/icon_studio/manifest_contract.py",
+      "git_blob": "b72e7f9eb01baf948efe5ef98ca6f08941b3922b",
+      "size": 34833,
+      "sha256": "9a4650343f6a977e0c46fe35b8eb32db78cbc06808a0ed0519d698ec4ca1e321"
+    },
+    {
+      "path": "skills/ios-icon-studio/scripts/icon_studio/native.py",
+      "git_blob": "e6b79b98061295515fa8214f3db7b110942da1e7",
+      "size": 40080,
+      "sha256": "ef14b4131bc5f0d994ebb5b6ca07100dad83a780242b91f51126088ffdb31b05"
+    },
+    {
+      "path": "skills/ios-icon-studio/scripts/icon_studio/optimize.py",
+      "git_blob": "02503a6bf2ab7dae33ec621d1c16ceb935c94422",
+      "size": 11189,
+      "sha256": "87eff27b312382cb2e7960f02f30a7f749970d53647e4dd9499396711df99778"
+    },
+    {
+      "path": "skills/ios-icon-studio/scripts/icon_studio/png.py",
+      "git_blob": "8618feb50b77367b22be349c8128d6b207e02162",
+      "size": 22691,
+      "sha256": "dff6a45997a5f5db7326378901ff6df062edecbe112e2796c057be18082f1962"
+    },
+    {
+      "path": "skills/ios-icon-studio/scripts/icon_studio/repair.py",
+      "git_blob": "b48fe482f24c34e7447c9d1b061f3cba29fb8049",
+      "size": 210952,
+      "sha256": "ddb0da1ace1dec50e0ac405309f5565a8c862561be4fb96a15910d9095438724"
+    },
+    {
+      "path": "skills/ios-icon-studio/scripts/icon_studio/safeio.py",
+      "git_blob": "8b918cd9aa1fe9b167a4aabc32e4ae3d65a5fd19",
+      "size": 9846,
+      "sha256": "56aab42e13a6a814b96ebcf591d76e3e4fb950b8c394f0ac09f77ab1ba91c826"
+    },
+    {
+      "path": "skills/ios-icon-studio/scripts/ios_icon_studio.py",
+      "git_blob": "4983a1c16ecc5162ec354887d1dc1e2a4099077f",
+      "size": 6501,
+      "sha256": "6a0ffb70a3c3723906bf440560b4f45b2a6083b30913454dd0f7913a6511c3d0"
+    }
+  ]
+}
