@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ios-icon-studio.invalid/schemas/reference-composite-report-v1.schema.json",
+  "title": "iOS Icon Studio reference composite report 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "operation", "algorithm", "status", "canvas", "compositing_space", "space_authority", "color_metadata", "rounding", "layers", "layer_set", "output", "resource_bounds", "runtime", "limitations"],
+  "properties": {
+    "schema": {"const": "ios-icon-studio-reference-composite-report-1.0"},
+    "operation": {"const": "image.reference-composite.v1"},
+    "algorithm": {"type": "object", "additionalProperties": false, "required": ["id", "version"], "properties": {"id": {"enum": ["exact-source-over", "linear-srgb-source-over"]}, "version": {"const": "1.0"}}},
+    "status": {"const": "succeeded"},
+    "canvas": {"$ref": "#/$defs/canvas"},
+    "compositing_space": {"enum": ["encoded", "linear-srgb"]},
+    "space_authority": {"enum": ["user-confirmed", "agent-proposed"]},
+    "color_metadata": {"$ref": "#/$defs/colorMetadata"},
+    "rounding": {"type": "string", "minLength": 1},
+    "layers": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"$ref": "#/$defs/layer"}},
+    "layer_set": {"$ref": "#/$defs/reference"},
+    "output": {"$ref": "#/$defs/output"},
+    "resource_bounds": {"type": "object", "additionalProperties": false, "required": ["work_units", "maximum_work_units", "retained_sample_bytes", "maximum_retained_sample_bytes", "estimated_peak_buffer_bytes", "maximum_estimated_peak_buffer_bytes", "aggregate_input_bytes", "maximum_aggregate_input_bytes", "retained_color_metadata_bytes", "maximum_retained_color_metadata_bytes", "maximum_seconds"], "properties": {"work_units": {"type": "integer", "minimum": 1}, "maximum_work_units": {"type": "integer", "minimum": 1}, "retained_sample_bytes": {"type": "integer", "minimum": 0}, "maximum_retained_sample_bytes": {"type": "integer", "minimum": 1}, "estimated_peak_buffer_bytes": {"type": "integer", "minimum": 0}, "maximum_estimated_peak_buffer_bytes": {"type": "integer", "minimum": 1}, "aggregate_input_bytes": {"type": "integer", "minimum": 0}, "maximum_aggregate_input_bytes": {"type": "integer", "minimum": 1}, "retained_color_metadata_bytes": {"type": "integer", "minimum": 0}, "maximum_retained_color_metadata_bytes": {"type": "integer", "minimum": 1}, "maximum_seconds": {"type": "integer", "minimum": 1}}},
+    "runtime": {"$ref": "#/$defs/runtime"},
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  },
+  "$defs": {
+    "canvas": {"type": "object", "additionalProperties": false, "required": ["width", "height"], "properties": {"width": {"type": "integer", "minimum": 1, "maximum": 2048}, "height": {"type": "integer", "minimum": 1, "maximum": 2048}}},
+    "reference": {"type": "object", "additionalProperties": false, "required": ["path", "sha256"], "properties": {"path": {"type": "string", "minLength": 1, "maxLength": 512}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}},
+    "colorMetadata": {"type": "object", "additionalProperties": false, "required": ["input_identity", "output_policy", "composite_metadata_chunks"], "properties": {"input_identity": {"type": "string", "minLength": 1}, "output_policy": {"type": "string", "minLength": 1}, "composite_metadata_chunks": {"type": "array", "uniqueItems": true, "items": {"enum": ["iCCP", "sRGB", "gAMA", "cHRM", "cICP"]}}}},
+    "runtime": {"type": "object", "additionalProperties": false, "required": ["python", "zlib", "elapsed_seconds"], "properties": {"python": {"type": "string", "minLength": 1}, "zlib": {"type": "string", "minLength": 1}, "elapsed_seconds": {"type": "number", "minimum": 0}}},
+    "layer": {"type": "object", "additionalProperties": false, "required": ["id", "object_id", "path", "sha256", "offset", "width", "height", "depth", "sample_sha256"], "properties": {"id": {"type": "string", "minLength": 1, "maxLength": 64}, "object_id": {"type": "string", "minLength": 1, "maxLength": 64}, "path": {"type": "string", "minLength": 1, "maxLength": 512}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "offset": {"type": "object", "additionalProperties": false, "required": ["x", "y"], "properties": {"x": {"type": "integer"}, "y": {"type": "integer"}}}, "width": {"type": "integer", "minimum": 1, "maximum": 2048}, "height": {"type": "integer", "minimum": 1, "maximum": 2048}, "depth": {"enum": [8, 16]}, "sample_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}},
+    "output": {"type": "object", "additionalProperties": false, "required": ["path", "sha256", "bytes", "facts"], "properties": {"path": {"type": "string", "const": "reference-composite.png"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "bytes": {"type": "integer", "minimum": 1}, "facts": {"$ref": "#/$defs/pngFacts"}}},
+    "pngFacts": {
+      "type": "object", "additionalProperties": false,
+      "required": ["format", "width", "height", "bit_depth", "color_type", "channels", "interlace", "alpha_channel", "alpha_sample_range", "sample_channels_min", "sample_channels_max", "transparent_pixel_count", "fully_opaque", "trns_chunk", "trns_rgb_key", "icc", "color_profile", "srgb_rendering_intent", "gamma_integer", "chromaticities", "cicp", "srgb_metadata_consistent", "orientation", "unknown_ancillary_chunks", "native_samples_sha256", "sample_count", "decoded_check", "alpha_convention"],
+      "properties": {
+        "format": {"const": "PNG"}, "width": {"type": "integer", "minimum": 1, "maximum": 2048}, "height": {"type": "integer", "minimum": 1, "maximum": 2048},
+        "bit_depth": {"enum": [8, 16]}, "color_type": {"const": 6}, "channels": {"const": 4}, "interlace": {"const": 0}, "alpha_channel": {"const": true},
+        "alpha_sample_range": {"type": "array", "prefixItems": [{"type": "integer", "minimum": 0}, {"type": "integer", "minimum": 0}], "minItems": 2, "maxItems": 2},
+        "sample_channels_min": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "integer", "minimum": 0}}, "sample_channels_max": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "integer", "minimum": 0}},
+        "transparent_pixel_count": {"type": "integer", "minimum": 0}, "fully_opaque": {"type": "boolean"}, "trns_chunk": {"const": false}, "trns_rgb_key": {"type": "null"},
+        "icc": {"oneOf": [{"type": "null"}, {"type": "object", "additionalProperties": false, "required": ["name", "sha256", "declared_bytes", "bytes", "profile_class", "color_space", "pcs", "header_consistent", "validation"], "properties": {"name": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "declared_bytes": {"type": "integer", "minimum": 128}, "bytes": {"type": "integer", "minimum": 128}, "profile_class": {"type": "string"}, "color_space": {"type": "string"}, "pcs": {"type": "string"}, "header_consistent": {"const": true}, "validation": {"type": "string"}}}]},
+        "color_profile": {"enum": ["embedded-icc", "sRGB-chunk", "untagged"]}, "srgb_rendering_intent": {"type": ["integer", "null"]}, "gamma_integer": {"type": ["integer", "null"]},
+        "chromaticities": {"oneOf": [{"type": "null"}, {"type": "array", "minItems": 8, "maxItems": 8, "items": {"type": "integer", "minimum": 0}}]}, "cicp": {"oneOf": [{"type": "null"}, {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "integer", "minimum": 0, "maximum": 255}}]},
+        "srgb_metadata_consistent": {"type": "boolean"}, "orientation": {"type": ["integer", "null"], "minimum": 1, "maximum": 8}, "unknown_ancillary_chunks": {"type": "array", "items": {"type": "string"}},
+        "native_samples_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "sample_count": {"type": "integer", "minimum": 1}, "decoded_check": {"const": "passed-native-bit-depth"}, "alpha_convention": {"const": "straight-alpha"}
+      }
+    }
+  }
+}

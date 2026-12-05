@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ios-icon-studio.invalid/schemas/layer-extraction-spec-v1.schema.json",
+  "title": "iOS Icon Studio conditional layer extraction specification 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "object_map", "object_id", "trimap", "numeric_space", "space_authority", "method", "parameters"],
+  "properties": {
+    "schema": {"const": "ios-icon-studio-layer-extraction-spec-1.0"},
+    "object_map": {"$ref": "#/$defs/reference"},
+    "object_id": {"type": "string", "minLength": 1, "maxLength": 64},
+    "trimap": {"$ref": "#/$defs/reference"},
+    "numeric_space": {"enum": ["encoded", "linear-srgb"]},
+    "space_authority": {"enum": ["user-confirmed", "agent-proposed"]},
+    "method": {"enum": ["known-fb-projection", "supplied-alpha", "local-trusted-projection"]},
+    "parameters": {"oneOf": [{"$ref": "#/$defs/knownFB"}, {"$ref": "#/$defs/suppliedAlpha"}, {"$ref": "#/$defs/localTrusted"}]}
+  },
+  "allOf": [
+    {"if": {"properties": {"method": {"const": "known-fb-projection"}}}, "then": {"properties": {"parameters": {"$ref": "#/$defs/knownFB"}}}},
+    {"if": {"properties": {"method": {"const": "supplied-alpha"}}}, "then": {"properties": {"parameters": {"$ref": "#/$defs/suppliedAlpha"}}}},
+    {"if": {"properties": {"method": {"const": "local-trusted-projection"}}}, "then": {"properties": {"parameters": {"$ref": "#/$defs/localTrusted"}}}}
+  ],
+  "$defs": {
+    "reference": {"type": "object", "additionalProperties": false, "required": ["path", "sha256"], "properties": {"path": {"type": "string", "minLength": 1, "maxLength": 512}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}},
+    "colorInput": {"oneOf": [
+      {"type": "object", "additionalProperties": false, "required": ["kind", "samples"], "properties": {"kind": {"const": "solid"}, "samples": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "integer", "minimum": 0, "maximum": 65535}}}},
+      {"type": "object", "additionalProperties": false, "required": ["kind", "source"], "properties": {"kind": {"const": "aligned-image"}, "source": {"$ref": "#/$defs/reference"}}}
+    ]},
+    "color": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/colorInput"}]},
+    "knownFB": {"type": "object", "additionalProperties": false, "required": ["foreground", "background"], "properties": {"foreground": {"$ref": "#/$defs/color"}, "background": {"$ref": "#/$defs/colorInput"}}},
+    "suppliedAlpha": {"type": "object", "additionalProperties": false, "required": ["background", "alpha", "alpha_origin", "alpha_uncertainty_radius"], "properties": {"background": {"$ref": "#/$defs/colorInput"}, "alpha": {"$ref": "#/$defs/reference"}, "alpha_origin": {"enum": ["pinned-layer-data", "geometry-prior"]}, "alpha_uncertainty_radius": {"type": "number", "minimum": 0, "maximum": 0.08}, "allow_inferred_alpha": {"const": true}, "allow_inferred_color": {"const": true}}, "allOf": [{"if": {"properties": {"alpha_origin": {"const": "geometry-prior"}}}, "then": {"required": ["allow_inferred_alpha", "allow_inferred_color"]}}, {"if": {"properties": {"alpha_origin": {"const": "pinned-layer-data"}}}, "then": {"not": {"anyOf": [{"required": ["allow_inferred_alpha"]}, {"required": ["allow_inferred_color"]}]}}}]},
+    "localTrusted": {"type": "object", "additionalProperties": false, "required": ["model", "radius", "minimum_samples", "condition_limit", "fallback", "maximum_holdout_error", "allow_inferred_alpha", "allow_inferred_color"], "properties": {"model": {"enum": ["constant", "affine"]}, "radius": {"type": "integer", "minimum": 1, "maximum": 16}, "minimum_samples": {"type": "integer", "minimum": 4, "maximum": 256}, "condition_limit": {"const": 1000}, "fallback": {"enum": ["abstain", "constant"]}, "maximum_holdout_error": {"const": 0.04}, "allow_inferred_alpha": {"const": true}, "allow_inferred_color": {"const": true}, "foreground": {"$ref": "#/$defs/colorInput"}, "background": {"$ref": "#/$defs/colorInput"}}, "not": {"required": ["foreground", "background"]}}
+  }
+}

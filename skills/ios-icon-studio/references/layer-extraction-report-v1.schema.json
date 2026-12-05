@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ios-icon-studio.invalid/schemas/layer-extraction-report-v1.schema.json",
+  "title": "iOS Icon Studio layer extraction report 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "operation", "status", "delivery_state", "algorithm", "object", "registration", "numeric_space", "space_authority", "native_depth", "method", "parameters", "object_map_scope", "inputs", "outputs", "counts", "reason_counts", "reason_codes", "provenance_codes", "applicability_encoding", "uncertainty_encoding", "alpha_interval_encoding", "uncertainty_summary", "resource_bounds", "native_compile", "owner_visual_acceptance", "limitations", "runtime"],
+  "properties": {
+    "schema": {"const": "ios-icon-studio-layer-extraction-report-1.0"},
+    "operation": {"const": "image.layer-extract.v1"},
+    "status": {"enum": ["succeeded", "partial"]},
+    "delivery_state": {"enum": ["engineering-derived-not-accepted", "review-only-partial"]},
+    "algorithm": {"type": "object", "additionalProperties": false, "required": ["id", "version", "numeric_implementation"], "properties": {"id": {"enum": ["known-fb-projection", "supplied-alpha", "local-trusted-projection"]}, "version": {"type": "string"}, "numeric_implementation": {"type": "string"}}},
+    "object": {"type": "object", "additionalProperties": false, "required": ["id", "semantic_role", "authority", "authority_reference"], "properties": {"id": {"type": "string"}, "semantic_role": {"type": "string"}, "authority": {"enum": ["user-confirmed", "agent-proposed"]}, "authority_reference": {"type": ["string", "null"]}}},
+    "object_map_scope": {"type": "object", "additionalProperties": false, "required": ["consumed_and_validated", "structurally_read_but_not_evaluated", "statement"], "properties": {"consumed_and_validated": {"type": "array", "items": {"type": "string"}}, "structurally_read_but_not_evaluated": {"type": "array", "items": {"type": "string"}}, "statement": {"type": "string"}}},
+    "registration": {"type": "object", "additionalProperties": false, "required": ["kind", "dx", "dy", "canvas"], "properties": {"kind": {"const": "identity-1-to-1"}, "dx": {"const": 0}, "dy": {"const": 0}, "canvas": {"$ref": "#/$defs/canvas"}}},
+    "numeric_space": {"enum": ["encoded", "linear-srgb"]},
+    "space_authority": {"enum": ["user-confirmed", "agent-proposed"]},
+    "native_depth": {"enum": [8, 16]},
+    "method": {"enum": ["known-fb-projection", "supplied-alpha", "local-trusted-projection"]},
+    "parameters": {"type": "object"},
+    "inputs": {"type": "object", "minProperties": 4, "additionalProperties": {"$ref": "#/$defs/fileRecord"}},
+    "outputs": {"type": "array", "minItems": 7, "items": {"$ref": "#/$defs/fileRecord"}},
+    "counts": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+    "reason_counts": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+    "reason_codes": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+    "provenance_codes": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0, "maximum": 255}},
+    "applicability_encoding": {"type": "object", "required": ["file", "rgb", "bits", "outside_scope", "zero_alpha_color_not_applicable", "both_channels_applicable"], "properties": {"file": {"const": "applicability.png"}, "rgb": {"const": "replicated bitfield"}, "bits": {"type": "object"}, "outside_scope": {"const": 0}, "zero_alpha_color_not_applicable": {"const": 3}, "both_channels_applicable": {"const": 7}}},
+    "uncertainty_encoding": {"type": "object", "required": ["file", "rgb", "units", "finite_max_code", "saturation", "unknown_or_unbounded", "report_values_are_authoritative"], "properties": {"file": {"const": "uncertainty.png"}, "rgb": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "string"}}, "units": {"type": "string"}, "finite_max_code": {"const": 253}, "saturation": {"const": 255}, "unknown_or_unbounded": {"const": 254}, "report_values_are_authoritative": {"const": true}}},
+    "alpha_interval_encoding": {"type": "object", "required": ["file", "rgb", "depth", "unknown"], "properties": {"file": {"const": "alpha-interval.png"}, "rgb": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "string"}}, "depth": {"enum": [8, 16]}, "unknown": {"type": "string"}}},
+    "uncertainty_summary": {"type": "object", "additionalProperties": false, "required": ["maximum_alpha_radius", "maximum_straight_color_radius", "maximum_premultiplied_radius", "conditional_bound", "local_empirical"], "properties": {"maximum_alpha_radius": {"type": ["number", "null"]}, "maximum_straight_color_radius": {"type": ["number", "null"]}, "maximum_premultiplied_radius": {"type": ["number", "null"]}, "conditional_bound": {"type": "boolean"}, "local_empirical": {"type": ["object", "null"]}}},
+    "resource_bounds": {"type": "object", "required": ["pixel_count", "unknown_pixels", "local_work_units", "maximum_local_work_units", "aggregate_input_bytes", "maximum_aggregate_input_bytes", "estimated_peak_buffer_bytes", "maximum_estimated_peak_buffer_bytes", "published_output_bytes", "maximum_published_output_bytes", "maximum_seconds"], "properties": {"pixel_count": {"type": "integer"}, "unknown_pixels": {"type": "integer"}, "local_work_units": {"type": "integer"}, "maximum_local_work_units": {"type": "integer"}, "aggregate_input_bytes": {"type": "integer"}, "maximum_aggregate_input_bytes": {"type": "integer"}, "estimated_peak_buffer_bytes": {"type": "integer"}, "maximum_estimated_peak_buffer_bytes": {"type": "integer"}, "published_output_bytes": {"type": "integer"}, "maximum_published_output_bytes": {"type": "integer"}, "maximum_seconds": {"type": "integer"}}},
+    "native_compile": {"const": "not-run"},
+    "owner_visual_acceptance": {"const": "not-evaluated"},
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "runtime": {"type": "object", "required": ["python", "elapsed_seconds"], "properties": {"python": {"type": "string"}, "elapsed_seconds": {"type": "number", "minimum": 0}}}
+  },
+  "$defs": {
+    "canvas": {"type": "object", "additionalProperties": false, "required": ["width", "height"], "properties": {"width": {"type": "integer", "minimum": 1, "maximum": 2048}, "height": {"type": "integer", "minimum": 1, "maximum": 2048}}},
+    "fileRecord": {"type": "object", "additionalProperties": false, "required": ["path", "sha256", "bytes"], "properties": {"path": {"type": "string", "minLength": 1, "maxLength": 512}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "bytes": {"type": "integer", "minimum": 0}}}
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS Icon Studio"
+  short_description: "Design, reconstruct & validate app icons"
+  default_prompt: "Use $ios-icon-studio to design or repair an iOS app icon."

@@ -1,0 +1,689 @@
+{
+  "contract_version": "1.0",
+  "package_id": "synthetic-production",
+  "created_at": "2026-11-27T00:00:00Z",
+  "example_only": true,
+  "delivery_mode": "production",
+  "delivery_status": "complete",
+  "requested_candidate_count": 1,
+  "role_scope": {
+    "basis": "mode-default",
+    "authorization_reference": null
+  },
+  "target": {
+    "platform": "iOS (synthetic)",
+    "device_family": "synthetic target",
+    "minimum_os": null
+  },
+  "capabilities": {
+    "requested": [
+      "native-assembly",
+      "native-render",
+      "catalog-compile",
+      "conventional-png-export",
+      "package-write",
+      "visual-review"
+    ],
+    "supported": [
+      "native-assembly",
+      "native-render",
+      "catalog-compile",
+      "conventional-png-export",
+      "package-write",
+      "visual-review"
+    ],
+    "unavailable": [],
+    "unknown": []
+  },
+  "toolchain": {
+    "native_assembly": {
+      "status": "available",
+      "name": "Synthetic assembler",
+      "version": "synthetic-1",
+      "scope": "synthetic fixture only",
+      "supported_appearances": []
+    },
+    "native_renderer": {
+      "status": "available",
+      "name": "Synthetic renderer",
+      "version": "synthetic-1",
+      "scope": "synthetic fixture only",
+      "supported_appearances": [
+        "Default",
+        "Dark",
+        "ClearLight",
+        "ClearDark",
+        "TintedLight",
+        "TintedDark"
+      ]
+    },
+    "compiler": {
+      "status": "available",
+      "name": "Synthetic compiler",
+      "version": "synthetic-1",
+      "scope": "synthetic fixture only",
+      "supported_appearances": []
+    },
+    "image_generation": {
+      "status": "unknown",
+      "name": null,
+      "version": null,
+      "scope": "synthetic fixture only",
+      "supported_appearances": []
+    }
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "role": "readme",
+      "sha256": "aa90d5669585ed8222cd1a9deb23a598fc009e17a38e44febdf55ea9a5323907",
+      "size_bytes": 512,
+      "candidate_id": null,
+      "appearance": null,
+      "facts": null,
+      "provenance": {
+        "source_revision_ids": [],
+        "derivation": "Synthetic package-level metadata fixture"
+      }
+    },
+    {
+      "path": "gallery.png",
+      "role": "gallery",
+      "sha256": "f84d8f06c91eff366c2bdde97c513d7d277f749f9d894290056dad38218d086b",
+      "size_bytes": 512,
+      "candidate_id": null,
+      "appearance": null,
+      "facts": null,
+      "provenance": {
+        "source_revision_ids": [],
+        "derivation": "Synthetic package-level metadata fixture"
+      }
+    },
+    {
+      "path": "quality-report.md",
+      "role": "quality-report",
+      "sha256": "99663c4cd98e2df98ce3d66b6a097e8a736e044e3e2778a217b85c167f768e34",
+      "size_bytes": 512,
+      "candidate_id": null,
+      "appearance": null,
+      "facts": null,
+      "provenance": {
+        "source_revision_ids": [],
+        "derivation": "Synthetic package-level metadata fixture"
+      }
+    },
+    {
+      "path": "icons/echo-shelf/source/original.png",
+      "role": "source-original",
+      "sha256": "e15cd81624f6cab2f7b55d52d91b1ce47f685c704cacc8c892836c96de9393b6",
+      "size_bytes": 2048,
+      "candidate_id": "echo-shelf",
+      "appearance": null,
+      "facts": {
+        "width": 1024,
+        "height": 1024,
+        "bit_depth": 8,
+        "color_profile": "known",
+        "profile_interpretation": "Synthetic sRGB record",
+        "alpha_channel": false,
+        "trns_chunk": false,
+        "full_bleed_visual_review": null
+      },
+      "provenance": {
+        "source_revision_ids": [
+          "echo-shelf-r1"
+        ],
+        "derivation": "Synthetic source-original record; no artifact bytes exist"
+      }
+    },
+    {
+      "path": "icons/echo-shelf/native/icon.json",
+      "role": "native-icon-file",
+      "sha256": "263fc6c76b21cd9bfa67decdb5f72661d816bea684921589ee6f4cd5acc70215",
+      "size_bytes": 2048,
+      "candidate_id": "echo-shelf",
+      "appearance": null,
+      "facts": null,
+      "provenance": {
+        "source_revision_ids": [
+          "echo-shelf-r1"
+        ],
+        "derivation": "Synthetic native-icon-file record; no artifact bytes exist"
+      }
+    },
+    {
+      "path": "icons/echo-shelf/previews/Default-1024.png",
+      "role": "native-preview",
+      "sha256": "758911aae49e8d07928e4302737e0cab660fc90f2058a74b66f9a88e38321a55",
+      "size_bytes": 2048,
+      "candidate_id": "echo-shelf",
+      "appearance": "Default",
+      "facts": {
+        "width": 1024,
+        "height": 1024,
+        "bit_depth": 8,
+        "color_profile": "known",
+        "profile_interpretation": "Synthetic renderer profile",
+        "alpha_channel": true,
+        "trns_chunk": false,
+        "full_bleed_visual_review": null
+      },
+      "provenance": {
+        "source_revision_ids": [
+          "echo-shelf-r1"
+        ],
+        "derivation": "Synthetic native-preview record; no artifact bytes exist"
+      }
+    },
+    {
+      "path": "icons/echo-shelf/previews/Dark-1024.png",
+      "role": "native-preview",
+      "sha256": "193eda4f17e9ba0b0d3cf1cbca7c7a0176f6f64f9cb00277ebfc294f7d7e60c4",
+      "size_bytes": 2048,
+      "candidate_id": "echo-shelf",
+      "appearance": "Dark",
+      "facts": {
+        "width": 1024,
+        "height": 1024,
+        "bit_depth": 8,
+        "color_profile": "known",
+        "profile_interpretation": "Synthetic renderer profile",
+        "alpha_channel": true,
+        "trns_chunk": false,
+        "full_bleed_visual_review": null
+      },
+      "provenance": {
+        "source_revision_ids": [
+          "echo-shelf-r1"
+        ],
+        "derivation": "Synthetic native-preview record; no artifact bytes exist"
+      }
+    },
+    {
+      "path": "icons/echo-shelf/previews/ClearLight-1024.png",
+      "role": "native-preview",
+      "sha256": "9bcc5960a8b73bcaf2485b06eb3e8a90be8d7044454e032c18a2fd574d97033d",
+      "size_bytes": 2048,
+      "candidate_id": "echo-shelf",
+      "appearance": "ClearLight",
+      "facts": {
+        "width": 1024,
+        "height": 1024,
+        "bit_depth": 8,
+        "color_profile": "known",
+        "profile_interpretation": "Synthetic renderer profile",
+        "alpha_channel": true,
+        "trns_chunk": false,
+        "full_bleed_visual_review": null
+      },
+      "provenance": {
+        "source_revision_ids": [
+          "echo-shelf-r1"
+        ],
+        "derivation": "Synthetic native-preview record; no artifact bytes exist"
+      }
+    },
+    {
+      "path": "icons/echo-shelf/previews/ClearDark-1024.png",
+      "role": "native-preview",
+      "sha256": "820a158a77ce8c58d2442feee75f7bdd9bcabdc66926c5e290e65309d342604f",
+      "size_bytes": 2048,
+      "candidate_id": "echo-shelf",
+      "appearance": "ClearDark",
+      "facts": {
+        "width": 1024,
+        "height": 1024,
+        "bit_depth": 8,
+        "color_profile": "known",
+        "profile_interpretation": "Synthetic renderer profile",
+        "alpha_channel": true,
+        "trns_chunk": false,
+        "full_bleed_visual_review": null
+      },
+      "provenance": {
+        "source_revision_ids": [
+          "echo-shelf-r1"
+        ],
+        "derivation": "Synthetic native-preview record; no artifact bytes exist"
+      }
+    },
+    {
+      "path": "icons/echo-shelf/previews/TintedLight-1024.png",
+      "role": "native-preview",
+      "sha256": "13747cfa2a888544e0de97080ea9a2c3fe8e9eff03eb37f9ca0e7ea563f15dcd",
+      "size_bytes": 2048,
+      "candidate_id": "echo-shelf",
+      "appearance": "TintedLight",
+      "facts": {
+        "width": 1024,
+        "height": 1024,
+        "bit_depth": 8,
+        "color_profile": "known",
+        "profile_interpretation": "Synthetic renderer profile",
+        "alpha_channel": true,
+        "trns_chunk": false,
+        "full_bleed_visual_review": null
+      },
+      "provenance": {
+        "source_revision_ids": [
+          "echo-shelf-r1"
+        ],
+        "derivation": "Synthetic native-preview record; no artifact bytes exist"
+      }
+    },
+    {
+      "path": "icons/echo-shelf/previews/TintedDark-1024.png",
+      "role": "native-preview",
+      "sha256": "3c5c8025a62e6cd7f0c34ebb90c35c481a4d08f858a8bb9b7d427bf0dd3f4538",
+      "size_bytes": 2048,
+      "candidate_id": "echo-shelf",
+      "appearance": "TintedDark",
+      "facts": {
+        "width": 1024,
+        "height": 1024,
+        "bit_depth": 8,
+        "color_profile": "known",
+        "profile_interpretation": "Synthetic renderer profile",
+        "alpha_channel": true,
+        "trns_chunk": false,
+        "full_bleed_visual_review": null
+      },
+      "provenance": {
+        "source_revision_ids": [
+          "echo-shelf-r1"
+        ],
+        "derivation": "Synthetic native-preview record; no artifact bytes exist"
+      }
+    },
+    {
+      "path": "icons/echo-shelf/production/icon-1024.png",
+      "role": "conventional-square-png",
+      "sha256": "3f29a6a6568f8a7c954ba703a0635a196ac50de4d63a0d08f06ee1cce059775c",
+      "size_bytes": 2048,
+      "candidate_id": "echo-shelf",
+      "appearance": null,
+      "facts": {
+        "width": 1024,
+        "height": 1024,
+        "bit_depth": 8,
+        "color_profile": "unknown",
+        "profile_interpretation": "Synthetic untagged output; profile not assigned",
+        "alpha_channel": false,
+        "trns_chunk": false,
+        "full_bleed_visual_review": true
+      },
+      "provenance": {
+        "source_revision_ids": [
+          "echo-shelf-r1"
+        ],
+        "derivation": "Synthetic conventional-square-png record; no artifact bytes exist"
+      }
+    },
+    {
+      "path": "icons/echo-shelf/validation.json",
+      "role": "validation-record",
+      "sha256": "53dfe87c0bb5e4a4b952af1d930b934152d92929765c397a5ce315740a14d708",
+      "size_bytes": 2048,
+      "candidate_id": "echo-shelf",
+      "appearance": null,
+      "facts": null,
+      "provenance": {
+        "source_revision_ids": [
+          "echo-shelf-r1"
+        ],
+        "derivation": "Synthetic validation-record record; no artifact bytes exist"
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "echo-shelf",
+      "slot_index": 1,
+      "label": "Echo Shelf",
+      "engineering_status": "engineering-validated-import-ready",
+      "attempt_status": "completed",
+      "attempt_reason": null,
+      "source": {
+        "kind": "supplied",
+        "revision_id": "echo-shelf-r1",
+        "original_path": "icons/echo-shelf/source/original.png",
+        "original_sha256": "e15cd81624f6cab2f7b55d52d91b1ce47f685c704cacc8c892836c96de9393b6",
+        "derivation": "Synthetic exact source reference; no source bytes are included",
+        "profile": {
+          "knowledge": "known",
+          "interpretation": "Synthetic example; profile fact is illustrative"
+        }
+      },
+      "requested_roles": [
+        "source-original",
+        "editable-icon",
+        "native-preview",
+        "conventional-square-png",
+        "validation-record"
+      ],
+      "appearance_request": {
+        "mode": "explicit",
+        "ids": [
+          "Default",
+          "Dark",
+          "ClearLight",
+          "ClearDark",
+          "TintedLight",
+          "TintedDark"
+        ],
+        "resolution": "resolved",
+        "unresolved_reason": null
+      },
+      "appearance_results": [
+        {
+          "appearance": "Default",
+          "status": "rendered",
+          "output_path": "icons/echo-shelf/previews/Default-1024.png",
+          "reason": null
+        },
+        {
+          "appearance": "Dark",
+          "status": "rendered",
+          "output_path": "icons/echo-shelf/previews/Dark-1024.png",
+          "reason": null
+        },
+        {
+          "appearance": "ClearLight",
+          "status": "rendered",
+          "output_path": "icons/echo-shelf/previews/ClearLight-1024.png",
+          "reason": null
+        },
+        {
+          "appearance": "ClearDark",
+          "status": "rendered",
+          "output_path": "icons/echo-shelf/previews/ClearDark-1024.png",
+          "reason": null
+        },
+        {
+          "appearance": "TintedLight",
+          "status": "rendered",
+          "output_path": "icons/echo-shelf/previews/TintedLight-1024.png",
+          "reason": null
+        },
+        {
+          "appearance": "TintedDark",
+          "status": "rendered",
+          "output_path": "icons/echo-shelf/previews/TintedDark-1024.png",
+          "reason": null
+        }
+      ],
+      "artifacts": [
+        {
+          "role": "source-original",
+          "status": "complete",
+          "paths": [
+            "icons/echo-shelf/source/original.png"
+          ],
+          "omissions": []
+        },
+        {
+          "role": "editable-icon",
+          "status": "complete",
+          "paths": [
+            "icons/echo-shelf/native/icon.json"
+          ],
+          "omissions": []
+        },
+        {
+          "role": "native-preview",
+          "status": "complete",
+          "paths": [
+            "icons/echo-shelf/previews/Default-1024.png",
+            "icons/echo-shelf/previews/Dark-1024.png",
+            "icons/echo-shelf/previews/ClearLight-1024.png",
+            "icons/echo-shelf/previews/ClearDark-1024.png",
+            "icons/echo-shelf/previews/TintedLight-1024.png",
+            "icons/echo-shelf/previews/TintedDark-1024.png"
+          ],
+          "omissions": []
+        },
+        {
+          "role": "conventional-square-png",
+          "status": "complete",
+          "paths": [
+            "icons/echo-shelf/production/icon-1024.png"
+          ],
+          "omissions": []
+        },
+        {
+          "role": "validation-record",
+          "status": "complete",
+          "paths": [
+            "icons/echo-shelf/validation.json"
+          ],
+          "omissions": []
+        }
+      ],
+      "checks": [
+        {
+          "id": "echo-shelf-brief",
+          "scope": "candidate",
+          "candidate_ids": [],
+          "gate": "brief",
+          "status": "passed",
+          "evidence": [
+            {
+              "path": "quality-report.md",
+              "candidate_id": null
+            }
+          ],
+          "limitations": [
+            "Synthetic metadata fixture; no real validation was performed"
+          ]
+        },
+        {
+          "id": "echo-shelf-source",
+          "scope": "candidate",
+          "candidate_ids": [],
+          "gate": "source",
+          "status": "passed",
+          "evidence": [
+            {
+              "path": "icons/echo-shelf/source/original.png",
+              "candidate_id": "echo-shelf"
+            },
+            {
+              "path": "quality-report.md",
+              "candidate_id": null
+            }
+          ],
+          "limitations": [
+            "Synthetic metadata fixture; no real validation was performed"
+          ]
+        },
+        {
+          "id": "echo-shelf-visual",
+          "scope": "candidate",
+          "candidate_ids": [],
+          "gate": "visual",
+          "status": "passed",
+          "evidence": [
+            {
+              "path": "icons/echo-shelf/previews/Default-1024.png",
+              "candidate_id": "echo-shelf"
+            },
+            {
+              "path": "icons/echo-shelf/previews/Dark-1024.png",
+              "candidate_id": "echo-shelf"
+            },
+            {
+              "path": "icons/echo-shelf/previews/ClearLight-1024.png",
+              "candidate_id": "echo-shelf"
+            },
+            {
+              "path": "icons/echo-shelf/previews/ClearDark-1024.png",
+              "candidate_id": "echo-shelf"
+            },
+            {
+              "path": "icons/echo-shelf/previews/TintedLight-1024.png",
+              "candidate_id": "echo-shelf"
+            },
+            {
+              "path": "icons/echo-shelf/previews/TintedDark-1024.png",
+              "candidate_id": "echo-shelf"
+            },
+            {
+              "path": "icons/echo-shelf/production/icon-1024.png",
+              "candidate_id": "echo-shelf"
+            },
+            {
+              "path": "quality-report.md",
+              "candidate_id": null
+            }
+          ],
+          "limitations": [
+            "Synthetic metadata fixture; no real validation was performed"
+          ]
+        },
+        {
+          "id": "echo-shelf-layer",
+          "scope": "candidate",
+          "candidate_ids": [],
+          "gate": "layer",
+          "status": "passed",
+          "evidence": [
+            {
+              "path": "icons/echo-shelf/native/icon.json",
+              "candidate_id": "echo-shelf"
+            },
+            {
+              "path": "quality-report.md",
+              "candidate_id": null
+            }
+          ],
+          "limitations": [
+            "Synthetic metadata fixture; no real validation was performed"
+          ]
+        },
+        {
+          "id": "echo-shelf-appearance",
+          "scope": "candidate",
+          "candidate_ids": [],
+          "gate": "appearance",
+          "status": "passed",
+          "evidence": [
+            {
+              "path": "icons/echo-shelf/previews/Default-1024.png",
+              "candidate_id": "echo-shelf"
+            },
+            {
+              "path": "icons/echo-shelf/previews/Dark-1024.png",
+              "candidate_id": "echo-shelf"
+            },
+            {
+              "path": "icons/echo-shelf/previews/ClearLight-1024.png",
+              "candidate_id": "echo-shelf"
+            },
+            {
+              "path": "icons/echo-shelf/previews/ClearDark-1024.png",
+              "candidate_id": "echo-shelf"
+            },
+            {
+              "path": "icons/echo-shelf/previews/TintedLight-1024.png",
+              "candidate_id": "echo-shelf"
+            },
+            {
+              "path": "icons/echo-shelf/previews/TintedDark-1024.png",
+              "candidate_id": "echo-shelf"
+            },
+            {
+              "path": "quality-report.md",
+              "candidate_id": null
+            }
+          ],
+          "limitations": [
+            "Synthetic metadata fixture; no real validation was performed"
+          ]
+        },
+        {
+          "id": "echo-shelf-conventional-png",
+          "scope": "candidate",
+          "candidate_ids": [],
+          "gate": "conventional-png",
+          "status": "passed",
+          "evidence": [
+            {
+              "path": "icons/echo-shelf/production/icon-1024.png",
+              "candidate_id": "echo-shelf"
+            },
+            {
+              "path": "quality-report.md",
+              "candidate_id": null
+            }
+          ],
+          "limitations": [
+            "Synthetic metadata fixture; no real validation was performed"
+          ]
+        },
+        {
+          "id": "echo-shelf-compile",
+          "scope": "candidate",
+          "candidate_ids": [],
+          "gate": "compile",
+          "status": "passed",
+          "evidence": [
+            {
+              "path": "icons/echo-shelf/native/icon.json",
+              "candidate_id": "echo-shelf"
+            },
+            {
+              "path": "quality-report.md",
+              "candidate_id": null
+            }
+          ],
+          "limitations": [
+            "Synthetic metadata fixture; no real validation was performed"
+          ]
+        }
+      ],
+      "owner_decision": {
+        "source_selection": {
+          "status": "pending",
+          "decided_at": null,
+          "reference": null,
+          "path": null,
+          "sha256": null
+        },
+        "final_acceptance": {
+          "status": "pending",
+          "decided_at": null,
+          "reference": null,
+          "accepted_outputs": []
+        }
+      }
+    }
+  ],
+  "global_checks": [
+    {
+      "id": "package-integrity",
+      "scope": "package",
+      "candidate_ids": [
+        "echo-shelf"
+      ],
+      "gate": "package",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "README.md",
+          "candidate_id": null
+        },
+        {
+          "path": "gallery.png",
+          "candidate_id": null
+        },
+        {
+          "path": "quality-report.md",
+          "candidate_id": null
+        }
+      ],
+      "limitations": [
+        "Synthetic package metadata; no archive or file bytes exist"
+      ]
+    }
+  ]
+}

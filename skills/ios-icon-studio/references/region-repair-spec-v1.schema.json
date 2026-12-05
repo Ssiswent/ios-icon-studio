@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ios-icon-studio.invalid/schemas/region-repair-spec-v1.schema.json",
+  "title": "iOS Icon Studio region repair specification 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "layer_set", "object_map", "numeric_space", "target", "source", "edit_mask", "authorization", "operation", "protection", "color_fill", "exposure_scenarios", "max_edit_pixels", "input_origin", "source_error_authorization"],
+  "properties": {
+    "schema": {"const": "ios-icon-studio-region-repair-spec-1.0"},
+    "layer_set": {"$ref": "#/$defs/reference"},
+    "object_map": {"$ref": "#/$defs/reference"},
+    "numeric_space": {"enum": ["encoded", "linear-srgb"]},
+    "input_origin": {"oneOf": [
+      {"type": "object", "additionalProperties": false, "required": ["mode", "report"], "properties": {"mode": {"const": "b2-extraction-report"}, "report": {"$ref": "#/$defs/reference"}}},
+      {"type": "object", "additionalProperties": false, "required": ["mode", "authority_manifest"], "properties": {"mode": {"const": "authored-layer"}, "authority_manifest": {"$ref": "#/$defs/reference"}}}
+    ]},
+    "target": {
+      "type": "object", "additionalProperties": false,
+      "required": ["layer_id", "object_id", "rgba", "alpha_provenance", "color_provenance", "applicability", "uncertainty", "alpha_interval"],
+      "properties": {
+        "layer_id": {"$ref": "#/$defs/id"},
+        "object_id": {"$ref": "#/$defs/id"},
+        "rgba": {"$ref": "#/$defs/reference"},
+        "alpha_provenance": {"$ref": "#/$defs/reference"},
+        "color_provenance": {"$ref": "#/$defs/reference"},
+        "applicability": {"$ref": "#/$defs/reference"},
+        "uncertainty": {"$ref": "#/$defs/reference"},
+        "alpha_interval": {"$ref": "#/$defs/reference"}
+      }
+    },
+    "source": {"$ref": "#/$defs/reference"},
+    "edit_mask": {"$ref": "#/$defs/reference"},
+    "authorization": {
+      "type": "object", "additionalProperties": false, "required": ["authority", "reference", "allow_alpha", "allow_color", "allow_provenance_only"],
+      "properties": {
+        "authority": {"enum": ["user-confirmed", "agent-proposed"]},
+        "reference": {"type": "string", "minLength": 1, "maxLength": 512},
+        "allow_alpha": {"type": "boolean"},
+        "allow_color": {"type": "boolean"},
+        "allow_provenance_only": {"type": "boolean"}
+      }
+    },
+    "operation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "reference", "opaque_union", "geometry", "width_model"],
+      "properties": {
+        "kind": {"enum": ["opaque-underlap", "hidden-region-extension", "targeted-color-repair"]},
+        "reference": {"type": "string", "minLength": 1, "maxLength": 512},
+        "opaque_union": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/opaqueUnion"}]},
+        "geometry": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/geometry"}]},
+        "width_model": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/widthModel"}]}
+      }
+    },
+    "protection": {
+      "type": "object", "additionalProperties": false, "required": ["layer_samples", "composite", "forbidden_supports"],
+      "properties": {
+        "layer_samples": {"type": "array", "maxItems": 32, "items": {"$ref": "#/$defs/reference"}},
+        "composite": {"type": "array", "maxItems": 32, "items": {"$ref": "#/$defs/reference"}},
+        "forbidden_supports": {"type": "array", "maxItems": 32, "items": {"$ref": "#/$defs/reference"}}
+      }
+    },
+    "color_fill": {
+      "type": "object", "additionalProperties": false,
+      "required": ["method", "donor_mask", "explicit_rgb", "min_samples", "max_condition", "max_donor_distance", "max_fit_residual", "max_iterations", "max_neighbor_visits"],
+      "properties": {
+        "method": {"enum": ["constant", "affine", "harmonic"]},
+        "donor_mask": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/reference"}]},
+        "explicit_rgb": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/rgb"}]},
+        "min_samples": {"type": "integer", "minimum": 1, "maximum": 1000000},
+        "max_condition": {"type": "number", "exclusiveMinimum": 0, "maximum": 1000000},
+        "max_donor_distance": {"type": "number", "minimum": 0, "maximum": 32},
+        "max_fit_residual": {"type": "number", "minimum": 0, "maximum": 0.01568627450980392},
+        "max_iterations": {"type": "integer", "minimum": 1, "maximum": 10000},
+        "max_neighbor_visits": {"type": "integer", "minimum": 1, "maximum": 50000000}
+      }
+    },
+    "exposure_scenarios": {
+      "type": "array", "maxItems": 32,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "occluder_object_ids", "kind", "visibility_mask", "transmission_code"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "occluder_object_ids": {"type": "array", "minItems": 1, "maxItems": 16, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+          "kind": {"enum": ["hidden", "moved", "translucent"]},
+          "visibility_mask": {"$ref": "#/$defs/reference"},
+          "transmission_code": {"type": "integer", "minimum": 0, "maximum": 65535}
+        }
+      }
+    },
+    "max_edit_pixels": {"type": "integer", "minimum": 1, "maximum": 1048576},
+    "source_error_authorization": {"oneOf": [{"type": "null"}, {"type": "object", "additionalProperties": false, "required": ["authority", "reference", "mask", "channel_budgets"], "properties": {"authority": {"const": "user-confirmed"}, "reference": {"type": "string", "minLength": 1, "maxLength": 512}, "mask": {"$ref": "#/$defs/reference"}, "channel_budgets": {"type": "array", "prefixItems": [{"type": "integer", "minimum": 0, "maximum": 65535}, {"type": "integer", "minimum": 0, "maximum": 65535}, {"type": "integer", "minimum": 0, "maximum": 65535}, {"type": "integer", "minimum": 0, "maximum": 65535}], "minItems": 4, "maxItems": 4}}}]}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "maxLength": 64},
+    "reference": {
+      "type": "object", "additionalProperties": false, "required": ["path", "sha256"],
+      "properties": {"path": {"type": "string", "minLength": 1, "maxLength": 512}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+    },
+    "rgb": {"type": "array", "prefixItems": [{"type": "integer", "minimum": 0, "maximum": 65535}, {"type": "integer", "minimum": 0, "maximum": 65535}, {"type": "integer", "minimum": 0, "maximum": 65535}], "minItems": 3, "maxItems": 3},
+    "opaqueUnion": {
+      "type": "object", "additionalProperties": false, "required": ["id", "target_object_id", "members"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "target_object_id": {"$ref": "#/$defs/id"},
+        "members": {"type": "array", "minItems": 2, "maxItems": 16, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}
+      }
+    },
+    "geometry": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "authority", "support_mask", "fill_rule", "rings", "visibility_policy"],
+      "properties": {
+        "kind": {"enum": ["support-mask", "polygon-rings"]},
+        "authority": {"type": "string", "minLength": 1, "maxLength": 512},
+        "support_mask": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/reference"}]},
+        "fill_rule": {"const": "even-odd"},
+        "rings": {"type": "array", "maxItems": 1024, "items": {"$ref": "#/$defs/ring"}},
+        "visibility_policy": {"enum": ["hidden-only", "registered-source"]}
+      }
+    },
+    "ring": {"type": "array", "minItems": 3, "maxItems": 10000, "items": {"$ref": "#/$defs/point"}},
+    "point": {"type": "array", "prefixItems": [{"type": "integer", "minimum": -32768, "maximum": 32768}, {"type": "integer", "minimum": -32768, "maximum": 32768}], "minItems": 2, "maxItems": 2},
+    "widthModel": {
+      "type": "object", "additionalProperties": false, "required": ["kernel_radius", "source_to_destination_scale", "maximum_relative_displacement", "authorized_width", "maximum_width", "seams"],
+      "properties": {
+        "kernel_radius": {"type": "number", "minimum": 0, "maximum": 256},
+        "source_to_destination_scale": {"type": "number", "minimum": 0.125, "maximum": 8},
+        "maximum_relative_displacement": {"type": "number", "minimum": 0, "maximum": 256},
+        "authorized_width": {"type": "integer", "minimum": 1, "maximum": 256},
+        "maximum_width": {"type": "integer", "minimum": 1, "maximum": 256},
+        "seams": {"type": "array", "minItems": 1, "maxItems": 256, "items": {
+          "type": "object", "additionalProperties": false,
+          "required": ["axis", "direction", "position", "start", "end", "upper_members"],
+          "properties": {
+            "axis": {"enum": ["x", "y"]}, "direction": {"enum": [-1, 1]},
+            "position": {"type": "integer", "minimum": 0, "maximum": 2048},
+            "start": {"type": "integer", "minimum": 0, "maximum": 2048},
+            "end": {"type": "integer", "minimum": 0, "maximum": 2048},
+            "upper_members": {"type": "array", "minItems": 1, "maxItems": 16,
+                              "uniqueItems": true, "items": {"type": "string"}}
+          }
+        }}
+      }
+    }
+  }
+}

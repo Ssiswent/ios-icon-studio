@@ -1,0 +1,455 @@
+{
+  "contract_version": "1.0",
+  "package_id": "synthetic-production",
+  "created_at": "2026-11-27T00:00:00Z",
+  "example_only": true,
+  "delivery_mode": "production",
+  "delivery_status": "partial",
+  "requested_candidate_count": 1,
+  "role_scope": {
+    "basis": "mode-default",
+    "authorization_reference": null
+  },
+  "target": {
+    "platform": "iOS (synthetic)",
+    "device_family": "synthetic target",
+    "minimum_os": null
+  },
+  "capabilities": {
+    "requested": [
+      "native-assembly",
+      "native-render",
+      "catalog-compile",
+      "conventional-png-export",
+      "package-write",
+      "visual-review"
+    ],
+    "supported": [
+      "package-write",
+      "visual-review"
+    ],
+    "unavailable": [
+      "native-assembly",
+      "native-render",
+      "catalog-compile",
+      "conventional-png-export"
+    ],
+    "unknown": []
+  },
+  "toolchain": {
+    "native_assembly": {
+      "status": "unavailable",
+      "name": null,
+      "version": null,
+      "scope": "synthetic fixture only",
+      "supported_appearances": []
+    },
+    "native_renderer": {
+      "status": "unavailable",
+      "name": null,
+      "version": null,
+      "scope": "synthetic fixture only",
+      "supported_appearances": []
+    },
+    "compiler": {
+      "status": "unavailable",
+      "name": null,
+      "version": null,
+      "scope": "synthetic fixture only",
+      "supported_appearances": []
+    },
+    "image_generation": {
+      "status": "unknown",
+      "name": null,
+      "version": null,
+      "scope": "synthetic fixture only",
+      "supported_appearances": []
+    }
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "role": "readme",
+      "sha256": "aa90d5669585ed8222cd1a9deb23a598fc009e17a38e44febdf55ea9a5323907",
+      "size_bytes": 512,
+      "candidate_id": null,
+      "appearance": null,
+      "facts": null,
+      "provenance": {
+        "source_revision_ids": [],
+        "derivation": "Synthetic package-level metadata fixture"
+      }
+    },
+    {
+      "path": "gallery.png",
+      "role": "gallery",
+      "sha256": "f84d8f06c91eff366c2bdde97c513d7d277f749f9d894290056dad38218d086b",
+      "size_bytes": 512,
+      "candidate_id": null,
+      "appearance": null,
+      "facts": null,
+      "provenance": {
+        "source_revision_ids": [],
+        "derivation": "Synthetic package-level metadata fixture"
+      }
+    },
+    {
+      "path": "quality-report.md",
+      "role": "quality-report",
+      "sha256": "99663c4cd98e2df98ce3d66b6a097e8a736e044e3e2778a217b85c167f768e34",
+      "size_bytes": 512,
+      "candidate_id": null,
+      "appearance": null,
+      "facts": null,
+      "provenance": {
+        "source_revision_ids": [],
+        "derivation": "Synthetic package-level metadata fixture"
+      }
+    },
+    {
+      "path": "icons/breeze-care/source/original.png",
+      "role": "source-original",
+      "sha256": "19aef46dd136fc6f4a185c148154d8f7dca56f13f0bf24aa9c721e1aa202a2c6",
+      "size_bytes": 2048,
+      "candidate_id": "breeze-care",
+      "appearance": null,
+      "facts": {
+        "width": 1024,
+        "height": 1024,
+        "bit_depth": 8,
+        "color_profile": "unknown",
+        "profile_interpretation": "Synthetic untagged source; no profile assigned",
+        "alpha_channel": true,
+        "trns_chunk": false,
+        "full_bleed_visual_review": null
+      },
+      "provenance": {
+        "source_revision_ids": [
+          "breeze-source-r1"
+        ],
+        "derivation": "Synthetic source-original record; no artifact bytes exist"
+      }
+    },
+    {
+      "path": "icons/breeze-care/validation.json",
+      "role": "validation-record",
+      "sha256": "667d09f688a058dde74e10cd9ce11f3a1e62f9da8271ab1b774182e09b5da00b",
+      "size_bytes": 2048,
+      "candidate_id": "breeze-care",
+      "appearance": null,
+      "facts": null,
+      "provenance": {
+        "source_revision_ids": [
+          "breeze-source-r1"
+        ],
+        "derivation": "Synthetic validation-record record; no artifact bytes exist"
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "breeze-care",
+      "slot_index": 1,
+      "label": "Breeze Care",
+      "engineering_status": "blocked/tool-unavailable",
+      "attempt_status": "unattempted",
+      "attempt_reason": "Native tooling and a suitable square-art export path were unavailable.",
+      "source": {
+        "kind": "supplied",
+        "revision_id": "breeze-source-r1",
+        "original_path": "icons/breeze-care/source/original.png",
+        "original_sha256": "19aef46dd136fc6f4a185c148154d8f7dca56f13f0bf24aa9c721e1aa202a2c6",
+        "derivation": "Synthetic exact source reference; no source bytes are included",
+        "profile": {
+          "knowledge": "unknown",
+          "interpretation": "Synthetic example; profile fact is illustrative"
+        }
+      },
+      "requested_roles": [
+        "source-original",
+        "editable-icon",
+        "native-preview",
+        "conventional-square-png",
+        "validation-record"
+      ],
+      "appearance_request": {
+        "mode": "explicit",
+        "ids": [
+          "Default",
+          "Dark",
+          "ClearLight",
+          "ClearDark",
+          "TintedLight",
+          "TintedDark"
+        ],
+        "resolution": "resolved",
+        "unresolved_reason": null
+      },
+      "appearance_results": [
+        {
+          "appearance": "Default",
+          "status": "unavailable",
+          "output_path": null,
+          "reason": "No compatible renderer was available"
+        },
+        {
+          "appearance": "Dark",
+          "status": "unavailable",
+          "output_path": null,
+          "reason": "No compatible renderer was available"
+        },
+        {
+          "appearance": "ClearLight",
+          "status": "unavailable",
+          "output_path": null,
+          "reason": "No compatible renderer was available"
+        },
+        {
+          "appearance": "ClearDark",
+          "status": "unavailable",
+          "output_path": null,
+          "reason": "No compatible renderer was available"
+        },
+        {
+          "appearance": "TintedLight",
+          "status": "unavailable",
+          "output_path": null,
+          "reason": "No compatible renderer was available"
+        },
+        {
+          "appearance": "TintedDark",
+          "status": "unavailable",
+          "output_path": null,
+          "reason": "No compatible renderer was available"
+        }
+      ],
+      "artifacts": [
+        {
+          "role": "source-original",
+          "status": "complete",
+          "paths": [
+            "icons/breeze-care/source/original.png"
+          ],
+          "omissions": []
+        },
+        {
+          "role": "editable-icon",
+          "status": "missing",
+          "paths": [],
+          "omissions": [
+            {
+              "item": "editable-icon",
+              "reason": "Native assembly tool unavailable"
+            }
+          ]
+        },
+        {
+          "role": "native-preview",
+          "status": "missing",
+          "paths": [],
+          "omissions": [
+            {
+              "item": "Default",
+              "reason": "Requested preview was not produced"
+            },
+            {
+              "item": "Dark",
+              "reason": "Requested preview was not produced"
+            },
+            {
+              "item": "ClearLight",
+              "reason": "Requested preview was not produced"
+            },
+            {
+              "item": "ClearDark",
+              "reason": "Requested preview was not produced"
+            },
+            {
+              "item": "TintedLight",
+              "reason": "Requested preview was not produced"
+            },
+            {
+              "item": "TintedDark",
+              "reason": "Requested preview was not produced"
+            }
+          ]
+        },
+        {
+          "role": "conventional-square-png",
+          "status": "missing",
+          "paths": [],
+          "omissions": [
+            {
+              "item": "conventional-square-png",
+              "reason": "No independent suitable square-art export path is available"
+            }
+          ]
+        },
+        {
+          "role": "validation-record",
+          "status": "complete",
+          "paths": [
+            "icons/breeze-care/validation.json"
+          ],
+          "omissions": []
+        }
+      ],
+      "checks": [
+        {
+          "id": "breeze-care-brief",
+          "scope": "candidate",
+          "candidate_ids": [],
+          "gate": "brief",
+          "status": "passed",
+          "evidence": [
+            {
+              "path": "quality-report.md",
+              "candidate_id": null
+            }
+          ],
+          "limitations": [
+            "Synthetic metadata fixture; no real validation was performed"
+          ]
+        },
+        {
+          "id": "breeze-care-source",
+          "scope": "candidate",
+          "candidate_ids": [],
+          "gate": "source",
+          "status": "passed",
+          "evidence": [
+            {
+              "path": "icons/breeze-care/source/original.png",
+              "candidate_id": "breeze-care"
+            },
+            {
+              "path": "quality-report.md",
+              "candidate_id": null
+            }
+          ],
+          "limitations": [
+            "Synthetic metadata fixture; no real validation was performed"
+          ]
+        },
+        {
+          "id": "breeze-care-visual",
+          "scope": "candidate",
+          "candidate_ids": [],
+          "gate": "visual",
+          "status": "not-run",
+          "evidence": [
+            {
+              "path": "quality-report.md",
+              "candidate_id": null
+            }
+          ],
+          "limitations": [
+            "Synthetic not-run result; no backend or check was run"
+          ]
+        },
+        {
+          "id": "breeze-care-layer",
+          "scope": "candidate",
+          "candidate_ids": [],
+          "gate": "layer",
+          "status": "not-run",
+          "evidence": [
+            {
+              "path": "quality-report.md",
+              "candidate_id": null
+            }
+          ],
+          "limitations": [
+            "Synthetic not-run result; no backend or check was run"
+          ]
+        },
+        {
+          "id": "breeze-care-appearance",
+          "scope": "candidate",
+          "candidate_ids": [],
+          "gate": "appearance",
+          "status": "not-run",
+          "evidence": [],
+          "limitations": [
+            "Synthetic not-run result; no backend or check was run"
+          ]
+        },
+        {
+          "id": "breeze-care-conventional-png",
+          "scope": "candidate",
+          "candidate_ids": [],
+          "gate": "conventional-png",
+          "status": "not-run",
+          "evidence": [
+            {
+              "path": "quality-report.md",
+              "candidate_id": null
+            }
+          ],
+          "limitations": [
+            "Synthetic not-run result; no backend or check was run"
+          ]
+        },
+        {
+          "id": "breeze-care-compile",
+          "scope": "candidate",
+          "candidate_ids": [],
+          "gate": "compile",
+          "status": "not-run",
+          "evidence": [
+            {
+              "path": "quality-report.md",
+              "candidate_id": null
+            }
+          ],
+          "limitations": [
+            "Synthetic not-run result; no backend or check was run"
+          ]
+        }
+      ],
+      "owner_decision": {
+        "source_selection": {
+          "status": "pending",
+          "decided_at": null,
+          "reference": null,
+          "path": null,
+          "sha256": null
+        },
+        "final_acceptance": {
+          "status": "pending",
+          "decided_at": null,
+          "reference": null,
+          "accepted_outputs": []
+        }
+      }
+    }
+  ],
+  "global_checks": [
+    {
+      "id": "package-integrity",
+      "scope": "package",
+      "candidate_ids": [
+        "breeze-care"
+      ],
+      "gate": "package",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "README.md",
+          "candidate_id": null
+        },
+        {
+          "path": "gallery.png",
+          "candidate_id": null
+        },
+        {
+          "path": "quality-report.md",
+          "candidate_id": null
+        }
+      ],
+      "limitations": [
+        "Synthetic package metadata; no archive or file bytes exist"
+      ]
+    }
+  ]
+}

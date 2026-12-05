@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ios-icon-studio.invalid/schemas/region-repair-authority-v1.schema.json",
+  "title": "iOS Icon Studio authored layer authority manifest 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "authority", "reference", "layer", "maps", "channel_declarations"],
+  "properties": {
+    "schema": {"const": "ios-icon-studio-region-repair-authority-1.0"},
+    "authority": {"enum": ["user-confirmed", "agent-proposed"]},
+    "reference": {"type": "string", "minLength": 1, "maxLength": 512},
+    "layer": {"$ref": "#/$defs/reference"},
+    "maps": {
+      "type": "object", "additionalProperties": false,
+      "required": ["alpha_provenance", "color_provenance", "applicability", "uncertainty", "alpha_interval"],
+      "properties": {
+        "alpha_provenance": {"$ref": "#/$defs/reference"},
+        "color_provenance": {"$ref": "#/$defs/reference"},
+        "applicability": {"$ref": "#/$defs/reference"},
+        "uncertainty": {"$ref": "#/$defs/reference"},
+        "alpha_interval": {"$ref": "#/$defs/reference"}
+      }
+    },
+    "channel_declarations": {
+      "type": "object", "additionalProperties": false, "required": ["alpha", "straight_color"],
+      "properties": {
+        "alpha": {"$ref": "#/$defs/alpha"},
+        "straight_color": {"$ref": "#/$defs/straightColor"}
+      }
+    }
+  },
+  "$defs": {
+    "reference": {
+      "type": "object", "additionalProperties": false, "required": ["path", "sha256"],
+      "properties": {"path": {"type": "string", "minLength": 1, "maxLength": 512}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+    },
+    "alpha": {
+      "type": "object", "additionalProperties": false,
+      "required": ["provenance_map", "applicability_bit", "uncertainty_channel", "interval_map"],
+      "properties": {"provenance_map": {"const": "alpha_provenance"}, "applicability_bit": {"const": 2}, "uncertainty_channel": {"const": 0}, "interval_map": {"const": "alpha_interval"}}
+    },
+    "straightColor": {
+      "type": "object", "additionalProperties": false,
+      "required": ["provenance_map", "applicability_bit", "uncertainty_channel", "interval_map"],
+      "properties": {"provenance_map": {"const": "color_provenance"}, "applicability_bit": {"const": 4}, "uncertainty_channel": {"const": 2}, "interval_map": {"type": "null"}}
+    }
+  }
+}
